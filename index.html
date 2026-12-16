@@ -169,7 +169,7 @@
 
             <!-- Hero CTAs -->
             <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 pt-1">
-              <a data-wa-key="wa_hero" href="https://wa.me/50688880000?text=%C2%A1Hola%20Ra%C3%ADces%20%26%20Br%C3%BAjula!%20Quisiera%20agendar%20una%20sesi%C3%B3n%20de%20orientaci%C3%B3n%20familiar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-sage-dark text-white font-semibold px-7 py-4 rounded-full shadow-soft hover:shadow-md transition-all">
+              <a data-wa-key="wa_hero" href="https://wa.me/50686123701?text=%C2%A1Hola%20Mirai%20Kids%20CR!%20Quisiera%20agendar%20una%20sesi%C3%B3n%20de%20orientaci%C3%B3n%20familiar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-sage-dark text-white font-semibold px-7 py-4 rounded-full shadow-soft hover:shadow-md transition-all">
                 <i data-lucide="message-circle" class="w-5 h-5"></i>
                 <span data-i18n="hero_cta_wa">Agendar por WhatsApp</span>
               </a>
@@ -737,15 +737,17 @@
         <div class="md:col-span-4 space-y-3">
           <h4 data-i18n="footer_contact_title" class="text-xs uppercase tracking-wider font-bold text-white">Atención Directa</h4>
           <p data-i18n="footer_hours" class="text-sm text-white/70">Lunes a Sábado · Con cita previa</p>
-          <a data-wa-key="wa_footer" href="https://wa.me/50686123701?text=%C2%A1Hola%20Ra%C3%ADces%20%26%20Br%C3%BAjula!%20Tengo%20una%20consulta%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-semibold text-sm px-5 py-2.5 rounded-full transition-colors">
+          <a data-wa-key="wa_footer" href="https://wa.me/50686123701?text=%C2%A1Hola%20Mirai%20Kids%20CR!%20Tengo%20una%20consulta%20sobre%20sus%20servicios." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-ink font-semibold text-sm px-5 py-2.5 rounded-full transition-colors">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             WhatsApp +506 8612-3701
           </a>
-          <div>
-            <a href="https://miraikidscr.com/privacy.html">Política de Privacidad</a>
-          </div>
-          <div>
-            <a href="https://miraikidscr.com/privacy.html">Privacy Policy</a>
+          <div class="pt-1 space-y-1 text-xs text-white/60">
+            <div>
+              <a href="https://miraikidscr.com/privacy.html" class="hover:text-white underline underline-offset-4 transition-colors">Política de Privacidad</a>
+            </div>
+            <div>
+              <a href="https://miraikidscr.com/privacy.html" class="hover:text-white underline underline-offset-4 transition-colors">Privacy Policy</a>
+            </div>
           </div>
         </div>
       </div>
@@ -764,7 +766,7 @@
   </footer>
 
   <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
-  <a data-wa-key="wa_float" href="https://wa.me/50686123701?text=%C2%A1Hola%20Ra%C3%ADces%20%26%20Br%C3%BAjula!%20Quisiera%20agendar%20una%20orientaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white p-3.5 sm:pl-4 sm:pr-5 sm:py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+  <a data-wa-key="wa_float" href="https://wa.me/50686123701?text=%C2%A1Hola%20Mirai%20Kids%20CR!%20Quisiera%20agendar%20una%20orientaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white p-3.5 sm:pl-4 sm:pr-5 sm:py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
     <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
     <span data-i18n="wa_float_label" class="font-semibold text-sm hidden sm:inline">WhatsApp Directo</span>
   </a>
@@ -832,7 +834,7 @@
 
   <!-- ==================== SCRIPTS & I18N DICTIONARY ==================== -->
   <script>
-    const WHATSAPP_NUMBER = '50686123701'; // Reemplazar con número real de WhatsApp Business
+    const WHATSAPP_NUMBER = '50686123701';
 
     const translations = {
       es: {
@@ -1013,7 +1015,7 @@
       },
 
       en: {
-        meta_title: 'Mirai KidsCR | Family Counseling, Health & Neurodevelopment',
+        meta_title: 'Mirai Kids CR | Family Counseling, Health & Neurodevelopment',
         brand_sub: 'Family Advisory · Costa Rica',
         nav_approach: 'Our Approach',
         nav_packages: 'Packages',
@@ -1191,6 +1193,7 @@
     };
 
     let currentLang = 'es';
+    let chatwootBootLang = null; // Tracks the language Chatwoot was initialized with
 
     function setLanguage(lang) {
       if (!translations[lang]) return;
@@ -1236,7 +1239,33 @@
       try {
         localStorage.setItem('rb_lang', lang);
       } catch (e) {}
+
+      // If Chatwoot was already initialized in a different language, reload seamlessly
+      // so welcomeTitle, welcomeDescription, status messages, and UI all update cleanly.
+      if (chatwootBootLang && chatwootBootLang !== lang) {
+        try {
+          sessionStorage.setItem('rb_scroll_y', String(window.scrollY));
+          if (window.$chatwoot && window.$chatwoot.isOpen) {
+            sessionStorage.setItem('chatwoot_reopen', '1');
+          }
+        } catch (e) {}
+        window.location.reload();
+      }
     }
+
+    // Restore scroll position cleanly after a language-switch reload
+    (function restoreScrollPosition() {
+      try {
+        const savedScroll = sessionStorage.getItem('rb_scroll_y');
+        if (savedScroll !== null) {
+          sessionStorage.removeItem('rb_scroll_y');
+          const root = document.documentElement;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, parseInt(savedScroll, 10) || 0);
+          requestAnimationFrame(() => { root.style.scrollBehavior = ''; });
+        }
+      } catch (e) {}
+    })();
 
     // Initialize Lucide Icons
     lucide.createIcons();
@@ -1362,6 +1391,59 @@
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeBookingModal();
+    });
+  </script>
+
+  <!-- ==================== CHATWOOT WIDGET (BILINGUAL - OPTION 1) ==================== -->
+  <script>
+    (function(d, t) {
+      chatwootBootLang = currentLang;
+      var isEs = currentLang === 'es';
+
+      window.chatwootSettings = {
+        locale: currentLang,
+        position: 'left', // Placed on left to avoid overlapping the bottom-right WhatsApp button
+        type: 'standard',
+        launcherTitle: isEs ? 'Chatea con nosotros' : 'Chat with us',
+        welcomeTitle: isEs ? '¡Hola! 👋' : 'Hello there! 👋',
+        welcomeDescription: isEs
+          ? '¿En qué podemos orientar a su familia hoy?'
+          : 'How can we support your family today?',
+        availableMessage: isEs
+          ? 'Normalmente respondemos en pocos minutos.'
+          : 'We typically reply in a few minutes.',
+        unavailableMessage: isEs
+          ? 'Estamos fuera de horario. Déjenos su mensaje.'
+          : 'We are currently offline. Leave us a message.'
+      };
+
+      var BASE_URL = "https://chat.miraikidscr.com";
+      var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      g.src = BASE_URL + "/packs/js/sdk.js";
+      g.defer = true;
+      g.async = true;
+      s.parentNode.insertBefore(g, s);
+      g.onload = function() {
+        window.chatwootSDK.run({
+          websiteToken: 'MjTDi9FoUUDRRrwsrcB9qfom',
+          baseUrl: BASE_URL
+        });
+      };
+    })(document, "script");
+
+    // Sync locale & reopen widget automatically if the user switched language while it was open
+    window.addEventListener('chatwoot:ready', function() {
+      if (window.$chatwoot && typeof window.$chatwoot.setLocale === 'function') {
+        window.$chatwoot.setLocale(currentLang);
+      }
+      try {
+        if (sessionStorage.getItem('chatwoot_reopen') === '1') {
+          sessionStorage.removeItem('chatwoot_reopen');
+          if (window.$chatwoot && typeof window.$chatwoot.toggle === 'function') {
+            window.$chatwoot.toggle('open');
+          }
+        }
+      } catch (e) {}
     });
   </script>
 </body>
