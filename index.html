@@ -765,12 +765,6 @@
     </div>
   </footer>
 
-  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
-  <a data-wa-key="wa_float" href="https://wa.me/50686123701?text=%C2%A1Hola%20Mirai%20Kids%20CR!%20Quisiera%20agendar%20una%20orientaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white p-3.5 sm:pl-4 sm:pr-5 sm:py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
-    <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
-    <span data-i18n="wa_float_label" class="font-semibold text-sm hidden sm:inline">WhatsApp Directo</span>
-  </a>
-
   <!-- ==================== BOOKING ORIENTATION MODAL ==================== -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sand relative max-h-[90vh] overflow-y-auto">
@@ -987,7 +981,6 @@
         footer_legal: '<strong class="text-white/80">Aviso Legal y de Confidencialidad:</strong> Todas las sesiones y registros familiares se manejan bajo estricto secreto profesional y conforme a la <strong>Ley N.º 8968 de Costa Rica</strong> (Protección de Datos Personales). Nuestro acompañamiento clínico, pedagógico y tecnológico es estrictamente preventivo, educativo y de asesoría; no sustituye la atención médica de emergencia, servicios hospitalarios ni tratamientos pediátricos o psiquiátricos continuos. En caso de emergencia médica en Costa Rica, comuníquese de inmediato al <strong>9-1-1</strong> o acuda al centro de emergencias más cercano.',
         footer_rights: 'Todos los derechos reservados.',
         footer_made: 'Hecho con dedicación para familias en Costa Rica.',
-        wa_float_label: 'WhatsApp Directo',
 
         modal_kicker: 'Registro Rápido',
         modal_title: 'Agendar Orientación',
@@ -1164,7 +1157,6 @@
         footer_legal: '<strong class="text-white/80">Confidentiality &amp; Legal Disclaimer:</strong> All sessions and family records are treated with strict professional secrecy and protected under <strong>Costa Rican Law No. 8968</strong> (Protection of Personal Data). Our clinical, pedagogical, and technological guidance is strictly preventive, educational, and advisory in nature; it does not substitute emergency medical care, hospital services, or ongoing pediatric/psychiatric treatment. In case of a medical emergency in Costa Rica, please call <strong>9-1-1</strong> or visit the nearest emergency department immediately.',
         footer_rights: 'All rights reserved.',
         footer_made: 'Made with care for families in Costa Rica.',
-        wa_float_label: 'WhatsApp Us',
 
         modal_kicker: 'Quick Intake',
         modal_title: 'Book Your Orientation',
@@ -1402,7 +1394,7 @@
 
       window.chatwootSettings = {
         locale: currentLang,
-        position: 'left', // Placed on left to avoid overlapping the bottom-right WhatsApp button
+        position: 'right', // Placed on left to avoid overlapping the bottom-right WhatsApp button
         type: 'standard',
         launcherTitle: isEs ? 'Chatea con nosotros' : 'Chat with us',
         welcomeTitle: isEs ? '¡Hola! 👋' : 'Hello there! 👋',
