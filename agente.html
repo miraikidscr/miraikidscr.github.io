@@ -2,11 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#008069" />
   <title>Demo WhatsApp - Chatwoot</title>
   <style>
     :root {
       --wa-header: #008069;
+      --wa-header-dark: #006654;
       --wa-bg: #efeae2;
       --wa-outgoing: #d9fdd3;
       --wa-incoming: #ffffff;
@@ -15,6 +17,7 @@
       --wa-muted: #667781;
       --card-bg: rgba(255, 255, 255, 0.06);
       --card-border: rgba(255, 255, 255, 0.12);
+      --app-height: 100dvh;
     }
 
     * {
@@ -22,6 +25,7 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -43,7 +47,12 @@
       width: 100%;
     }
 
-    /* Tarjetas laterales (Izquierda: Demos / Derecha: Contacto) */
+    /* Barra superior solo para móvil */
+    .mobile-topbar {
+      display: none;
+    }
+
+    /* Tarjetas laterales en Escritorio */
     .side-card {
       width: 270px;
       background: var(--card-bg);
@@ -69,7 +78,6 @@
       margin-bottom: 16px;
     }
 
-    /* Selector de Demos */
     .demo-list {
       display: flex;
       flex-direction: column;
@@ -194,7 +202,7 @@
       transform: translateY(-1px);
     }
 
-    /* Mockup del Teléfono */
+    /* Mockup del Teléfono (Escritorio) */
     .phone-frame {
       width: 375px;
       height: 760px;
@@ -234,6 +242,7 @@
 
     .phone-screen {
       flex: 1;
+      min-height: 0;
       background: var(--wa-bg);
       border-radius: 38px;
       overflow: hidden;
@@ -328,7 +337,10 @@
 
     .wa-chat-area {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 12px 12px 16px;
       display: flex;
       flex-direction: column;
@@ -503,18 +515,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 6px;
+      min-width: 34px;
+      min-height: 34px;
     }
 
+    /* font-size: 16px evita que iOS Safari haga zoom al enfocar el input */
     #messageInput {
       flex: 1;
       border: none;
       outline: none;
-      font-size: 15px;
+      font-size: 16px;
       background: transparent;
       color: #111b21;
       max-height: 90px;
       line-height: 1.3;
+      min-width: 0;
     }
 
     .send-fab {
@@ -545,33 +561,196 @@
       border-radius: 999px;
       pointer-events: none;
     }
+
+    /* =========================================================
+       MODO MÓVIL (< 900px): Pantalla completa tipo App nativa
+       ========================================================= */
+    @media (max-width: 899px) {
+      body {
+        padding: 0;
+        min-height: var(--app-height);
+        height: var(--app-height);
+        overflow: hidden;
+        background: var(--wa-header-dark);
+      }
+
+      .showcase-layout {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        height: var(--app-height);
+        max-width: 100%;
+      }
+
+      .side-card {
+        display: none;
+      }
+
+      /* Barra compacta superior para Demos + Contacto WhatsApp */
+      .mobile-topbar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: var(--wa-header-dark);
+        color: #fff;
+        flex-shrink: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .mobile-utility-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px 6px;
+        gap: 8px;
+      }
+
+      .mobile-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .mobile-wa-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: #25d366;
+        color: #052e16;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      }
+
+      .mobile-chips-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 2px 12px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .mobile-chips-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(0, 0, 0, 0.16);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mobile-chip.active {
+        background: #ffffff;
+        color: var(--wa-header-dark);
+        border-color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* Quitar marco físico de iPhone en móvil */
+      .phone-frame {
+        width: 100%;
+        height: auto;
+        flex: 1;
+        min-height: 0;
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .phone-frame::before,
+      .phone-frame::after,
+      .status-bar,
+      .home-indicator {
+        display: none;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .wa-input-bar {
+        padding: 6px 8px max(10px, env(safe-area-inset-bottom));
+      }
+    }
   </style>
 </head>
 <body>
 
   <div class="showcase-layout">
-    <!-- Selector de Demos (Izquierda) -->
+    <!-- Barra compacta exclusiva para Móvil -->
+    <div class="mobile-topbar">
+      <div class="mobile-utility-row">
+        <button class="mobile-reset-btn" id="mobileResetBtn" type="button">
+          ↻ Reiniciar chat
+        </button>
+        <a
+          class="mobile-wa-cta"
+          href="https://wa.me/50686123701?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20WhatsApp%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3-1.297-4.953-4.328-5.109-4.531-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.234.219-.313.422-.266.703-.156.297.109 1.844.875 2.156 1.031.313.156.531.234.609.359.078.141.078.797-.172 1.5z"/>
+          </svg>
+          +506 8612-3701
+        </a>
+      </div>
+      <div class="mobile-chips-row">
+        <button class="mobile-chip" data-demo="optica" type="button">👓 Óptica</button>
+        <button class="mobile-chip" data-demo="consultorio" type="button">🩺 Consultorio</button>
+        <button class="mobile-chip" data-demo="gimnasio" type="button">🏋️ Gimnasio</button>
+        <button class="mobile-chip" data-demo="farmacia" type="button">💊 Farmacia</button>
+      </div>
+    </div>
+
+    <!-- Selector de Demos (Izquierda - Escritorio) -->
     <aside class="side-card">
       <h2>Demos Disponibles</h2>
       <p class="subtitle">Selecciona un giro de negocio para probar el asistente en vivo.</p>
 
-      <div class="demo-list" id="demoList">
-        <button class="demo-btn" data-demo="optica">
+      <div class="demo-list">
+        <button class="demo-btn" data-demo="optica" type="button">
           <span class="demo-icon">👓</span>
           <span>Óptica</span>
         </button>
-        <!--button class="demo-btn" data-demo="consultorio">
+        <button class="demo-btn" data-demo="consultorio" type="button">
           <span class="demo-icon">🩺</span>
           <span>Consultorio</span>
         </button>
-        <button class="demo-btn" data-demo="gimnasio">
+        <button class="demo-btn" data-demo="gimnasio" type="button">
           <span class="demo-icon">🏋️</span>
           <span>Gimnasio</span>
         </button>
-        <button class="demo-btn" data-demo="farmacia">
+        <button class="demo-btn" data-demo="farmacia" type="button">
           <span class="demo-icon">💊</span>
           <span>Farmacia</span>
-        </button-->
+        </button>
       </div>
 
       <button class="reset-btn" id="resetDemoBtn" type="button">
@@ -579,11 +758,11 @@
       </button>
     </aside>
 
-    <!-- Simulador de Teléfono (Centro) -->
+    <!-- Simulador de Teléfono (Centro en Escritorio / Fullscreen en Móvil) -->
     <main class="phone-frame">
       <div class="phone-screen">
         <div class="status-bar">
-          <span id="clockTime">17:51</span>
+          <span id="clockTime">18:54</span>
           <div class="dynamic-island"></div>
           <div class="status-icons">
             <span>5G</span>
@@ -636,7 +815,7 @@
       </div>
     </main>
 
-    <!-- Información de Contacto (Derecha) -->
+    <!-- Información de Contacto (Derecha - Escritorio) -->
     <aside class="side-card contact-card">
       <div class="wa-badge">● Atención Directa</div>
       <h2>¿Te interesa implementar uno igual?</h2>
@@ -728,9 +907,28 @@
     const agentStatus = document.getElementById("agentStatus");
     const waContactName = document.getElementById("waContactName");
     const waAvatar = document.getElementById("waAvatar");
-    const demoButtons = document.querySelectorAll(".demo-btn");
+    const allDemoTriggers = document.querySelectorAll("[data-demo]");
 
-    // Detecta ?demo=optica, /optica o #optica desde la URL
+    // Ajuste del viewport en móvil cuando se abre o cierra el teclado virtual
+    function syncMobileViewportHeight() {
+      if (window.innerWidth < 900 && window.visualViewport) {
+        document.documentElement.style.setProperty("--app-height", `${window.visualViewport.height}px`);
+        window.scrollTo(0, 0);
+        chatArea.scrollTop = chatArea.scrollHeight;
+      } else {
+        document.documentElement.style.setProperty("--app-height", "100dvh");
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncMobileViewportHeight);
+      window.visualViewport.addEventListener("scroll", () => {
+        if (window.innerWidth < 900) window.scrollTo(0, 0);
+      });
+    }
+    window.addEventListener("resize", syncMobileViewportHeight);
+    syncMobileViewportHeight();
+
     function detectInitialDemo() {
       const params = new URLSearchParams(window.location.search);
       const qDemo = (params.get("demo") || params.get("modo") || "").trim().toLowerCase();
@@ -787,8 +985,12 @@
       const demo = DEMOS[currentDemoKey];
       waContactName.textContent = demo.name;
       waAvatar.textContent = demo.avatar;
-      demoButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.demo === currentDemoKey);
+      allDemoTriggers.forEach((btn) => {
+        const isActive = btn.dataset.demo === currentDemoKey;
+        btn.classList.toggle("active", isActive);
+        if (isActive && btn.classList.contains("mobile-chip")) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
       });
     }
 
@@ -980,7 +1182,6 @@
       const echoId = "silent-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       silentEchoIds.add(echoId);
 
-      // Marcamos como enviado antes para evitar reenvíos concurrentes
       session.commandSent = true;
       saveSession();
 
@@ -1040,7 +1241,6 @@
           await loadMessages(runId);
           if (runId !== activeRunId) return false;
 
-          // Conecta el WebSocket y espera confirmación antes de enviar el comando oculto
           await connectWebSocket(runId);
           if (runId !== activeRunId) return false;
 
@@ -1080,7 +1280,6 @@
       if (msg.message_type === 2) return;
       if (msg.id && renderedIds.has(String(msg.id))) return;
 
-      // Ocultar siempre los comandos silenciosos (/optica, /consultorio, etc.)
       if (msg.echo_id && silentEchoIds.has(msg.echo_id)) {
         silentEchoIds.delete(msg.echo_id);
         if (msg.id) renderedIds.add(String(msg.id));
@@ -1277,15 +1476,18 @@
       initChatwoot();
     }
 
-    demoButtons.forEach((btn) => {
-      btn.addEventListener("click", () => switchDemo(btn.dataset.demo));
-    });
-
-    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    function resetCurrentDemo() {
       session = emptySession(currentDemoKey);
       saveSession();
       initChatwoot();
+    }
+
+    allDemoTriggers.forEach((btn) => {
+      btn.addEventListener("click", () => switchDemo(btn.dataset.demo));
     });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", resetCurrentDemo);
+    document.getElementById("mobileResetBtn").addEventListener("click", resetCurrentDemo);
 
     function handleSendClick() {
       const text = messageInput.value.trim();
