@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo WhatsApp - Chatwoot</title>
+  <style>
+    :root {
+      --wa-header: #008069;
+      --wa-bg: #efeae2;
+      --wa-outgoing: #d9fdd3;
+      --wa-incoming: #ffffff;
+      --wa-teal: #00a884;
+      --wa-tick-read: #53bdeb;
+      --wa-muted: #667781;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .showcase-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* Tarjetas laterales (Izquierda: Demos / Derecha: Contacto) */
+    .side-card {
+      width: 270px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      color: #f8fafc;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .side-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .side-card .subtitle {
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    /* Selector de Demos */
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.45);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .demo-btn.active {
+      background: rgba(0, 168, 132, 0.2);
+      border-color: var(--wa-teal);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(0, 168, 132, 0.3);
+    }
+
+    .demo-icon {
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .reset-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .reset-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    /* Tarjeta de Contacto Derecha */
+    .contact-card {
+      text-align: left;
+    }
+
+    .wa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .contact-number-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+
+    .contact-number {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .wa-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #25d366;
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+    }
+
+    .wa-cta-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Mockup del Teléfono */
+    .phone-frame {
+      width: 375px;
+      height: 760px;
+      background: #111;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 2px #333;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 130px;
+      width: 3px;
+      height: 46px;
+      background: #2b2b2b;
+      border-radius: 3px 0 0 3px;
+      box-shadow: 0 60px 0 #2b2b2b;
+    }
+    .phone-frame::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 160px;
+      width: 3px;
+      height: 72px;
+      background: #2b2b2b;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .phone-screen {
+      flex: 1;
+      background: var(--wa-bg);
+      border-radius: 38px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .status-bar {
+      height: 38px;
+      background: var(--wa-header);
+      color: #fff;
+      padding: 10px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 24px;
+      background: #000;
+      border-radius: 16px;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .wa-header {
+      background: var(--wa-header);
+      color: #fff;
+      padding: 8px 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+      z-index: 2;
+    }
+
+    .wa-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #dfe5e7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--wa-header);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .wa-contact-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wa-contact-name {
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-contact-status {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      height: 16px;
+    }
+
+    .wa-header-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0.9;
+    }
+
+    .wa-chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background-color: var(--wa-bg);
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d1c7b7' fill-opacity='0.28'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .wa-chat-area::-webkit-scrollbar { width: 5px; }
+    .wa-chat-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 3px; }
+
+    .date-pill {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.92);
+      color: #54656f;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin: 4px 0 8px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+
+    .system-pill {
+      align-self: center;
+      background: #ffeecd;
+      color: #54656f;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin: 4px 12px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+    }
+
+    .system-pill.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 85%;
+      position: relative;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.outgoing { align-self: flex-end; }
+    .msg-row.incoming { align-self: flex-start; }
+
+    .bubble {
+      padding: 7px 10px 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.42;
+      color: #111b21;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+      position: relative;
+      word-wrap: break-word;
+    }
+
+    .msg-row.outgoing .bubble {
+      background: var(--wa-outgoing);
+      border-top-right-radius: 2px;
+    }
+
+    .msg-row.incoming .bubble {
+      background: var(--wa-incoming);
+      border-top-left-radius: 2px;
+    }
+
+    .msg-row.outgoing .bubble::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -7px;
+      border-width: 8px 8px 0 0;
+      border-style: solid;
+      border-color: var(--wa-outgoing) transparent transparent transparent;
+    }
+
+    .msg-row.incoming .bubble::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -7px;
+      border-width: 0 8px 8px 0;
+      border-style: solid;
+      border-color: transparent var(--wa-incoming) transparent transparent;
+    }
+
+    .msg-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-text strong { font-weight: 700; }
+    .msg-text em { font-style: italic; }
+    .msg-text del { text-decoration: line-through; }
+    .msg-text code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .msg-text a {
+      color: #027eb5;
+      text-decoration: underline;
+    }
+
+    .bubble img.attachment-img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .msg-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      float: right;
+      margin: 4px 0 -2px 10px;
+      font-size: 10.5px;
+      color: var(--wa-muted);
+    }
+
+    .ticks {
+      display: inline-flex;
+      align-items: center;
+    }
+    .ticks svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--wa-tick-read);
+    }
+    .ticks.pending svg {
+      fill: #8696a0;
+    }
+
+    .wa-input-bar {
+      background: transparent;
+      padding: 6px 8px 16px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .input-pill {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #54656f;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    #messageInput {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: transparent;
+      color: #111b21;
+      max-height: 90px;
+      line-height: 1.3;
+    }
+
+    .send-fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--wa-teal);
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+      transition: transform 0.1s;
+    }
+    .send-fab:active { transform: scale(0.94); }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="showcase-layout">
+    <!-- Selector de Demos (Izquierda) -->
+    <aside class="side-card">
+      <h2>Demos Disponibles</h2>
+      <p class="subtitle">Selecciona un giro de negocio para probar el asistente en vivo.</p>
+
+      <div class="demo-list" id="demoList">
+        <button class="demo-btn" data-demo="optica">
+          <span class="demo-icon">👓</span>
+          <span>Óptica</span>
+        </button>
+        <button class="demo-btn" data-demo="consultorio">
+          <span class="demo-icon">🩺</span>
+          <span>Consultorio</span>
+        </button>
+        <button class="demo-btn" data-demo="gimnasio">
+          <span class="demo-icon">🏋️</span>
+          <span>Gimnasio</span>
+        </button>
+        <button class="demo-btn" data-demo="farmacia">
+          <span class="demo-icon">💊</span>
+          <span>Farmacia</span>
+        </button>
+      </div>
+
+      <button class="reset-btn" id="resetDemoBtn" type="button">
+        ↻ Reiniciar conversación
+      </button>
+    </aside>
+
+    <!-- Simulador de Teléfono (Centro) -->
+    <main class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span id="clockTime">17:51</span>
+          <div class="dynamic-island"></div>
+          <div class="status-icons">
+            <span>5G</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <header class="wa-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          <div class="wa-avatar" id="waAvatar">OD</div>
+          <div class="wa-contact-info">
+            <div class="wa-contact-name" id="waContactName">Óptica Demo</div>
+            <div class="wa-contact-status" id="agentStatus">conectando...</div>
+          </div>
+          <div class="wa-header-actions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+            </svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+          </div>
+        </header>
+
+        <section class="wa-chat-area" id="chatArea"></section>
+
+        <footer class="wa-input-bar">
+          <div class="input-pill">
+            <button class="icon-btn" type="button" title="Adjuntar imagen" id="attachBtn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 015 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 005 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/>
+              </svg>
+            </button>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <input type="text" id="messageInput" placeholder="Mensaje" autocomplete="off" />
+          </div>
+          <button class="send-fab" id="sendBtn" type="button" title="Enviar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </footer>
+
+        <div class="home-indicator"></div>
+      </div>
+    </main>
+
+    <!-- Información de Contacto (Derecha) -->
+    <aside class="side-card contact-card">
+      <div class="wa-badge">● Atención Directa</div>
+      <h2>¿Te interesa implementar uno igual?</h2>
+      <p class="subtitle">
+        Escríbenos directamente a nuestro WhatsApp para cotizar o personalizar un asistente para tu negocio.
+      </p>
+
+      <div class="contact-number-box">
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-number">+506 8612-3701</div>
+      </div>
+
+      <a
+        class="wa-cta-btn"
+        href="https://wa.me/50686123701?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20WhatsApp%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-1-.328-1.719-.641-3-1.297-4.953-4.328-5.109-4.531-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.5.125.688-.078.188-.219.797-.922 1.016-1.234.219-.313.422-.266.703-.156.297.109 1.844.875 2.156 1.031.313.156.531.234.609.359.078.141.078.797-.172 1.5z"/>
+        </svg>
+        Contactar por WhatsApp
+      </a>
+    </aside>
+  </div>
+
+  <script>
+    // =========================================================
+    // VALORES HARDCODED DE CHATWOOT (EDITA ESTOS 3 CAMPOS)
+    // =========================================================
+    const CHATWOOT_CONFIG = {
+      baseUrl: "https://chat.miraikidscr.com", // URL raíz de tu Chatwoot (sin "/app" ni "/" final)
+      inboxIdentifier: "cBqbRaqnHH5H2mtb2WsrsUmC",                 // Tu Inbox Identifier del canal API
+      userName: "Cliente Demo"             // Nombre del contacto
+    };
+
+    // =========================================================
+    // MODOS DE DEMO Y COMANDOS OCULTOS
+    // =========================================================
+    const DEMOS = {
+      optica: {
+        key: "optica",
+        name: "Óptica Demo",
+        avatar: "OD",
+        command: "/optica"
+      },
+      consultorio: {
+        key: "consultorio",
+        name: "Consultorio Demo",
+        avatar: "CD",
+        command: "/consultorio"
+      },
+      gimnasio: {
+        key: "gimnasio",
+        name: "Gimnasio Demo",
+        avatar: "GD",
+        command: "/gimnasio"
+      },
+      farmacia: {
+        key: "farmacia",
+        name: "Farmacia Demo",
+        avatar: "FD",
+        command: "/farmacia"
+      }
+    };
+
+    const SILENT_COMMANDS = new Set(
+      Object.values(DEMOS).map((d) => d.command.toLowerCase())
+    );
+
+    const CLEAN_BASE_URL = CHATWOOT_CONFIG.baseUrl.trim().replace(/\/+$/, "");
+    const CLEAN_INBOX_ID = CHATWOOT_CONFIG.inboxIdentifier.trim();
+    const CLEAN_USER_NAME = CHATWOOT_CONFIG.userName.trim() || "Cliente Demo";
+
+    let currentDemoKey = detectInitialDemo();
+    let session = loadSession(currentDemoKey);
+    let ws = null;
+    let initPromise = null;
+    let activeRunId = 0;
+    const renderedIds = new Set();
+    const pendingEchoes = new Map();
+    const silentEchoIds = new Set();
+
+    const chatArea = document.getElementById("chatArea");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const attachBtn = document.getElementById("attachBtn");
+    const fileInput = document.getElementById("fileInput");
+    const agentStatus = document.getElementById("agentStatus");
+    const waContactName = document.getElementById("waContactName");
+    const waAvatar = document.getElementById("waAvatar");
+    const demoButtons = document.querySelectorAll(".demo-btn");
+
+    // Detecta ?demo=optica, /optica o #optica desde la URL
+    function detectInitialDemo() {
+      const params = new URLSearchParams(window.location.search);
+      const qDemo = (params.get("demo") || params.get("modo") || "").trim().toLowerCase();
+      if (DEMOS[qDemo]) return qDemo;
+
+      const pathSegments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+      for (let i = pathSegments.length - 1; i >= 0; i--) {
+        if (DEMOS[pathSegments[i]]) return pathSegments[i];
+      }
+
+      const hashDemo = window.location.hash.replace(/^#\/?/, "").trim().toLowerCase();
+      if (DEMOS[hashDemo]) return hashDemo;
+
+      return "optica";
+    }
+
+    function storageKeyFor(demoKey) {
+      return `wa_chatwoot_session_v4_${demoKey}`;
+    }
+
+    function emptySession(demoKey) {
+      return {
+        baseUrl: CLEAN_BASE_URL,
+        inboxIdentifier: CLEAN_INBOX_ID,
+        demoKey,
+        sourceId: null,
+        pubsubToken: null,
+        conversationId: null,
+        commandSent: false
+      };
+    }
+
+    function loadSession(demoKey) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKeyFor(demoKey)) || "{}");
+        if (saved.baseUrl !== CLEAN_BASE_URL || saved.inboxIdentifier !== CLEAN_INBOX_ID) {
+          return emptySession(demoKey);
+        }
+        return saved;
+      } catch {
+        return emptySession(demoKey);
+      }
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(storageKeyFor(currentDemoKey), JSON.stringify(session));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+    }
+
+    function updateDemoUI() {
+      const demo = DEMOS[currentDemoKey];
+      waContactName.textContent = demo.name;
+      waAvatar.textContent = demo.avatar;
+      demoButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.demo === currentDemoKey);
+      });
+    }
+
+    function resetChatContainer() {
+      renderedIds.clear();
+      pendingEchoes.clear();
+      silentEchoIds.clear();
+      chatArea.innerHTML = `
+        <div class="date-pill">HOY</div>
+        <div class="system-pill">
+          🔒 Los mensajes están cifrados y conectados con soporte.
+        </div>
+      `;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clockTime").textContent =
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatMessageContent(rawText) {
+      if (!rawText) return "";
+
+      let html = escapeHtml(String(rawText).replace(/\r\n/g, "\n"));
+      const placeholders = [];
+      const addPlaceholder = (value) => {
+        const token = `\u0000PH${placeholders.length}\u0000`;
+        placeholders.push(value);
+        return token;
+      };
+
+      html = html.replace(/`([^`\n]+)`/g, (_, code) =>
+        addPlaceholder(`<code>${code}</code>`)
+      );
+
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+        const safeUrl = url.replace(/"/g, "&quot;");
+        return addPlaceholder(`<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+      });
+
+      html = html.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
+        const safeUrl = url.replace(/"/g, "&quot;");
+        return addPlaceholder(`<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+      });
+
+      html = html.replace(/^#{1,3}\s+(.+)$/gm, "<strong>$1</strong>");
+      html = html.replace(/^-\s+/gm, "• ");
+      html = html.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*([^\s*\n](?:[^*\n]*[^\s*\n])?)\*/g, "<strong>$1</strong>");
+      html = html.replace(/(^|[\s(])_([^_\n]+?)_(?=$|[\s.,!?;:)])/g, "$1<em>$2</em>");
+      html = html.replace(/~([^~\n]+?)~/g, "<del>$1</del>");
+      html = html.replace(/\u0000PH(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
+
+      return html;
+    }
+
+    function formatTime(unixOrIso) {
+      if (!unixOrIso) return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const date = typeof unixOrIso === "number" ? new Date(unixOrIso * 1000) : new Date(unixOrIso);
+      return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function showSystemError(text) {
+      const pill = document.createElement("div");
+      pill.className = "system-pill error";
+      pill.textContent = "⚠️ " + text;
+      chatArea.appendChild(pill);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function renderMessage({ id, echoId = null, content, direction, timestamp, pending = false, attachments = [] }) {
+      if (id && renderedIds.has(String(id))) return null;
+      if (id) renderedIds.add(String(id));
+
+      const row = document.createElement("div");
+      row.className = `msg-row ${direction}`;
+      if (id) row.dataset.msgId = id;
+      if (echoId) row.dataset.echoId = echoId;
+
+      let attachmentsHtml = "";
+      if (attachments && attachments.length > 0) {
+        attachments.forEach((att) => {
+          if (att.file_type === "image" || att.data_url) {
+            attachmentsHtml += `<img class="attachment-img" src="${escapeHtml(att.data_url || att.thumb_url)}" alt="adjunto" />`;
+          }
+        });
+      }
+
+      const ticksHtml = direction === "outgoing"
+        ? `<span class="ticks ${pending ? "pending" : ""}">
+             <svg viewBox="0 0 16 15"><path d="M15.01 3.316l-.478-.372a.365.365 0 0 0-.51.063L8.666 9.879a.32.32 0 0 1-.484.033l-.358-.325a.319.319 0 0 0-.484.032l-.378.483a.418.418 0 0 0 .036.541l1.32 1.266c.143.14.361.125.484-.033l6.272-8.048a.366.366 0 0 0-.064-.512zm-4.1 0l-.478-.372a.365.365 0 0 0-.51.063L4.566 9.879a.32.32 0 0 1-.484.033L1.891 7.769a.366.366 0 0 0-.515.006l-.423.433a.364.364 0 0 0 .006.514l3.258 3.185c.143.14.361.125.484-.033l6.272-8.048a.365.365 0 0 0-.063-.51z"/></svg>
+           </span>`
+        : "";
+
+      row.innerHTML = `<div class="bubble">${attachmentsHtml}<span class="msg-text">${formatMessageContent(content || "")}</span><span class="msg-meta"><span>${formatTime(timestamp)}</span>${ticksHtml}</span></div>`;
+
+      chatArea.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return row;
+    }
+
+    function finalizePendingMessage(row, msg) {
+      if (msg.id) {
+        renderedIds.add(String(msg.id));
+        if (row) row.dataset.msgId = msg.id;
+      }
+      if (!row) return;
+
+      const ticks = row.querySelector(".ticks");
+      if (ticks) ticks.classList.remove("pending");
+
+      if (msg.attachments && msg.attachments.length > 0 && !row.querySelector("img.attachment-img")) {
+        const bubble = row.querySelector(".bubble");
+        const textSpan = row.querySelector(".msg-text");
+        if (textSpan && !msg.content) textSpan.textContent = "";
+
+        msg.attachments.forEach((att) => {
+          if (att.file_type === "image" || att.data_url) {
+            const img = document.createElement("img");
+            img.className = "attachment-img";
+            img.src = att.data_url || att.thumb_url;
+            img.alt = "adjunto";
+            bubble.insertBefore(img, bubble.firstChild);
+          }
+        });
+      }
+    }
+
+    function apiBase() {
+      return `${CLEAN_BASE_URL}/public/api/v1/inboxes/${CLEAN_INBOX_ID}`;
+    }
+
+    async function ensureSession() {
+      if (session.sourceId && session.pubsubToken && session.conversationId) {
+        return true;
+      }
+
+      if (!session.sourceId || !session.pubsubToken) {
+        const contactRes = await fetch(`${apiBase()}/contacts`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: `${CLEAN_USER_NAME} (${DEMOS[currentDemoKey].name})` })
+        });
+        if (!contactRes.ok) {
+          const errBody = await contactRes.text();
+          throw new Error(`HTTP ${contactRes.status} al crear contacto (${errBody || "revisa baseUrl e inboxIdentifier"})`);
+        }
+        const contactData = await contactRes.json();
+        session.sourceId = contactData.source_id;
+        session.pubsubToken = contactData.pubsub_token;
+        saveSession();
+      }
+
+      if (!session.conversationId) {
+        const convRes = await fetch(`${apiBase()}/contacts/${session.sourceId}/conversations`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            custom_attributes: {
+              canal: "whatsapp_simulador",
+              demo: currentDemoKey
+            }
+          })
+        });
+        if (!convRes.ok) {
+          const errBody = await convRes.text();
+          throw new Error(`HTTP ${convRes.status} al crear conversación (${errBody})`);
+        }
+        const convData = await convRes.json();
+        session.conversationId = convData.id;
+        saveSession();
+      }
+
+      return true;
+    }
+
+    async function sendSilentStartCommand(runId) {
+      if (session.commandSent) return;
+      const command = DEMOS[currentDemoKey].command;
+      const echoId = "silent-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      silentEchoIds.add(echoId);
+
+      // Marcamos como enviado antes para evitar reenvíos concurrentes
+      session.commandSent = true;
+      saveSession();
+
+      try {
+        const url = `${apiBase()}/contacts/${session.sourceId}/conversations/${session.conversationId}/messages`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: command, echo_id: echoId })
+        });
+        if (!res.ok) {
+          session.commandSent = false;
+          saveSession();
+          return;
+        }
+        const created = await res.json();
+        if (runId === activeRunId && created.id) {
+          renderedIds.add(String(created.id));
+        }
+      } catch (err) {
+        console.error("Error enviando comando silencioso:", err);
+        session.commandSent = false;
+        saveSession();
+      }
+    }
+
+    function initChatwoot() {
+      const runId = ++activeRunId;
+      updateDemoUI();
+      resetChatContainer();
+
+      if (ws) {
+        ws.onopen = ws.onmessage = ws.onclose = null;
+        ws.close();
+        ws = null;
+      }
+
+      if (!CLEAN_INBOX_ID) {
+        agentStatus.textContent = "modo demo";
+        const demo = DEMOS[currentDemoKey];
+        renderMessage({
+          id: "demo-welcome-" + currentDemoKey,
+          content: `¡Hola! Estás probando **${demo.name}**.\n*(En modo conectado se enviará automáticamente \`${demo.command}\` de forma oculta al iniciar).*`,
+          direction: "incoming",
+          timestamp: Date.now() / 1000
+        });
+        initPromise = Promise.resolve(false);
+        return initPromise;
+      }
+
+      initPromise = (async () => {
+        try {
+          agentStatus.textContent = "conectando...";
+          await ensureSession();
+          if (runId !== activeRunId) return false;
+
+          await loadMessages(runId);
+          if (runId !== activeRunId) return false;
+
+          // Conecta el WebSocket y espera confirmación antes de enviar el comando oculto
+          await connectWebSocket(runId);
+          if (runId !== activeRunId) return false;
+
+          await sendSilentStartCommand(runId);
+          return true;
+        } catch (err) {
+          if (runId !== activeRunId) return false;
+          console.error(err);
+          agentStatus.textContent = "error de conexión";
+          showSystemError(err.message);
+          return false;
+        }
+      })();
+
+      return initPromise;
+    }
+
+    async function loadMessages(runId) {
+      const res = await fetch(
+        `${apiBase()}/contacts/${session.sourceId}/conversations/${session.conversationId}/messages`
+      );
+      if (!res.ok) {
+        if (res.status === 404) {
+          session = emptySession(currentDemoKey);
+          saveSession();
+          await ensureSession();
+          return;
+        }
+        throw new Error(`HTTP ${res.status} al cargar historial`);
+      }
+      const messages = await res.json();
+      if (runId !== activeRunId) return;
+      messages.forEach((msg) => handleChatwootMessage(msg));
+    }
+
+    function handleChatwootMessage(msg) {
+      if (msg.message_type === 2) return;
+      if (msg.id && renderedIds.has(String(msg.id))) return;
+
+      // Ocultar siempre los comandos silenciosos (/optica, /consultorio, etc.)
+      if (msg.echo_id && silentEchoIds.has(msg.echo_id)) {
+        silentEchoIds.delete(msg.echo_id);
+        if (msg.id) renderedIds.add(String(msg.id));
+        return;
+      }
+      const trimmedContent = (msg.content || "").trim().toLowerCase();
+      if (msg.message_type === 0 && SILENT_COMMANDS.has(trimmedContent)) {
+        if (msg.id) renderedIds.add(String(msg.id));
+        return;
+      }
+
+      if (msg.echo_id && pendingEchoes.has(msg.echo_id)) {
+        const { row } = pendingEchoes.get(msg.echo_id);
+        pendingEchoes.delete(msg.echo_id);
+        finalizePendingMessage(row, msg);
+        return;
+      }
+
+      if (msg.message_type === 0 && pendingEchoes.size > 0) {
+        for (const [key, entry] of pendingEchoes.entries()) {
+          if (entry.content === (msg.content || "")) {
+            pendingEchoes.delete(key);
+            finalizePendingMessage(entry.row, msg);
+            return;
+          }
+        }
+      }
+
+      const direction = msg.message_type === 0 ? "outgoing" : "incoming";
+      renderMessage({
+        id: msg.id,
+        content: msg.content,
+        direction,
+        timestamp: msg.created_at,
+        attachments: msg.attachments || []
+      });
+    }
+
+    function connectWebSocket(runId) {
+      return new Promise((resolve) => {
+        const wsUrl = CLEAN_BASE_URL.replace(/^http/, "ws") + "/cable";
+        const socket = new WebSocket(wsUrl);
+        ws = socket;
+
+        let settled = false;
+        const done = () => {
+          if (!settled) {
+            settled = true;
+            resolve();
+          }
+        };
+        const safetyTimer = setTimeout(done, 1500);
+
+        socket.onopen = () => {
+          if (runId !== activeRunId) {
+            socket.close();
+            clearTimeout(safetyTimer);
+            done();
+            return;
+          }
+          socket.send(JSON.stringify({
+            command: "subscribe",
+            identifier: JSON.stringify({
+              channel: "RoomChannel",
+              pubsub_token: session.pubsubToken
+            })
+          }));
+          agentStatus.textContent = "en línea";
+        };
+
+        socket.onmessage = (event) => {
+          if (runId !== activeRunId) return;
+          const payload = JSON.parse(event.data);
+
+          if (payload.type === "confirm_subscription") {
+            clearTimeout(safetyTimer);
+            done();
+            return;
+          }
+
+          if (payload.type === "ping" || !payload.message) return;
+
+          const { event: evtName, data } = payload.message;
+
+          if (evtName === "message.created" && data) {
+            handleChatwootMessage(data);
+            agentStatus.textContent = "en línea";
+          } else if (evtName === "conversation_typing_on" || evtName === "conversation.typing_on") {
+            if (data?.user?.type !== "contact") {
+              agentStatus.textContent = "escribiendo...";
+            }
+          } else if (evtName === "conversation_typing_off" || evtName === "conversation.typing_off") {
+            agentStatus.textContent = "en línea";
+          }
+        };
+
+        socket.onclose = () => {
+          clearTimeout(safetyTimer);
+          done();
+          if (runId !== activeRunId) return;
+          agentStatus.textContent = "reconectando...";
+          setTimeout(() => {
+            if (runId === activeRunId && CLEAN_INBOX_ID && session.pubsubToken) {
+              connectWebSocket(runId);
+            }
+          }, 3000);
+        };
+      });
+    }
+
+    async function sendMessage(text, file = null) {
+      if (!text && !file) return;
+
+      if (!CLEAN_INBOX_ID) {
+        renderMessage({
+          id: "local-" + Date.now(),
+          content: text || "📷 Imagen adjunta",
+          direction: "outgoing",
+          timestamp: Date.now() / 1000
+        });
+        agentStatus.textContent = "escribiendo...";
+        setTimeout(() => {
+          agentStatus.textContent = "modo demo";
+          renderMessage({
+            id: "bot-" + Date.now(),
+            content: `Respuesta demo de **${DEMOS[currentDemoKey].name}**:\n• Recibimos: "${text || "imagen"}"`,
+            direction: "incoming",
+            timestamp: Date.now() / 1000
+          });
+        }, 900);
+        return;
+      }
+
+      const echoId = "echo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const tempRow = renderMessage({
+        id: null,
+        echoId,
+        content: text || "Enviando imagen...",
+        direction: "outgoing",
+        timestamp: Date.now() / 1000,
+        pending: true
+      });
+      pendingEchoes.set(echoId, { row: tempRow, content: text || "" });
+
+      try {
+        if (initPromise) await initPromise;
+        await ensureSession();
+
+        const url = `${apiBase()}/contacts/${session.sourceId}/conversations/${session.conversationId}/messages`;
+        let res;
+
+        if (file) {
+          const form = new FormData();
+          if (text) form.append("content", text);
+          form.append("echo_id", echoId);
+          form.append("attachments[]", file);
+          res = await fetch(url, { method: "POST", body: form });
+        } else {
+          res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: text, echo_id: echoId })
+          });
+        }
+
+        if (!res.ok) {
+          const errBody = await res.text();
+          throw new Error(`HTTP ${res.status} al enviar (${errBody || "error del servidor"})`);
+        }
+
+        const created = await res.json();
+
+        if (pendingEchoes.has(echoId)) {
+          pendingEchoes.delete(echoId);
+          finalizePendingMessage(tempRow, created);
+        }
+      } catch (err) {
+        console.error(err);
+        pendingEchoes.delete(echoId);
+        if (tempRow) tempRow.style.opacity = "0.5";
+        showSystemError(err.message);
+      }
+    }
+
+    function switchDemo(demoKey) {
+      if (!DEMOS[demoKey] || demoKey === currentDemoKey) return;
+      currentDemoKey = demoKey;
+      session = loadSession(currentDemoKey);
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("demo", demoKey);
+      window.history.replaceState(null, "", url.toString());
+
+      initChatwoot();
+    }
+
+    demoButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchDemo(btn.dataset.demo));
+    });
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      session = emptySession(currentDemoKey);
+      saveSession();
+      initChatwoot();
+    });
+
+    function handleSendClick() {
+      const text = messageInput.value.trim();
+      if (!text) return;
+      messageInput.value = "";
+      sendMessage(text);
+    }
+
+    sendBtn.addEventListener("click", handleSendClick);
+    messageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        handleSendClick();
+      }
+    });
+
+    attachBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        sendMessage(messageInput.value.trim(), file);
+        messageInput.value = "";
+        fileInput.value = "";
+      }
+    });
+
+    initChatwoot();
+  </script>
+</body>
+</html>
